@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   EPIC DAIRY ACADEMY – Tailwind CSS theme
+   Brand: orange #FF7900, black #101010, dark grey #1C1C1C, white, light grey #F4F4F4
+   NDC page: NDC's own palette and fonts (taken from the official NDC website)
+   ========================================================================== */
+@theme {
+  --color-brand: #ff7900;
+  --color-brand-2: #ff9a3d;
+  --color-brand-dark: #a34700;   /* small orange text – readable contrast */
+  --color-brand-light: #fff2e6;
+  --color-brand-xlight: #fff8f1;
+  --color-ink: #101010;
+  --color-ink-2: #1c1c1c;
+  --color-mute: #55585c;
+  --color-line: #e6e6e6;
+  --color-soft: #f4f4f4;
+  --color-wa: #127c42;
+  /* NDC */
+  --color-nf9: #063d24;
+  --color-nf8: #074d2e;
+  --color-nf7: #08623a;
+  --color-nf6: #0a7746;
+  --color-nleaf: #14a85d;
+  --color-ngold: #f2a900;
+  --color-ngold-2: #ffd166;
+  --color-nmint: #e6f6ec;
+  --color-nmint-2: #f3fbf6;
+  --color-nmilk: #fffdf8;
+  --color-ncream: #fff6e4;
+  --color-nink: #10271b;
+  --color-nmuted: #5a6a60;
+
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-outfit), var(--font-inter), system-ui, sans-serif;
+  --font-ndc-serif: var(--font-fraunces), Georgia, serif;
+  --font-ndc-sans: var(--font-jakarta), var(--font-inter), system-ui, sans-serif;
+
+  --shadow-card: 0 1px 2px rgba(16, 16, 16, .05), 0 8px 24px rgba(16, 16, 16, .06);
+  --shadow-lift: 0 18px 40px -18px rgba(16, 16, 16, .25);
+
+  --animate-rise: rise .5s ease both;
+  @keyframes rise { from { opacity: 0; transform: translateY(10px) } to { opacity: 1; transform: none } }
+}
+
+@layer base {
+  html { scroll-padding-top: 150px; -webkit-text-size-adjust: 100% }
+  body { @apply bg-white text-ink font-sans text-[16px] leading-relaxed antialiased; overflow-x: clip }
+  h1, h2, h3 { @apply font-display text-ink leading-[1.1] }
+  :focus-visible { outline: 3px solid var(--color-brand); outline-offset: 2px; border-radius: 6px }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important } }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10 2xl:max-w-[1720px] 2xl:px-16 }
+  .band { @apply py-9 md:py-16 lg:py-20 }
+
+  /* buttons */
+  .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full border-2 border-transparent px-5 text-[15px] font-semibold no-underline transition duration-150 }
+  .btn-pri { @apply bg-gradient-to-br from-brand to-brand-2 text-white shadow-[0_6px_18px_rgba(255,121,0,.32)] hover:-translate-y-px }
+  .btn-sec { @apply border-ink bg-white text-ink hover:bg-ink hover:text-white }
+  .btn-ghost { @apply bg-brand-light text-brand-dark }
+  .btn-wa { @apply bg-wa text-white }
+  .btn-gold { @apply bg-ngold text-nf9 shadow-[0_10px_24px_-10px_rgba(242,169,0,.7)] hover:bg-ngold-2 }
+  .btn-outline-w { @apply border-white/85 bg-transparent text-white hover:bg-white hover:text-nf9 }
+
+  /* tick list */
+  .ticks { @apply m-0 grid list-none gap-2.5 p-0 }
+  .ticks li { @apply flex items-start gap-2.5 }
+  .ticks li::before { content: ""; @apply mt-0.5 size-[22px] flex-none rounded-full bg-brand-light bg-center bg-no-repeat;
+    background-size: 14px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A34700' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") }
+  .ticks-ndc li::before { @apply bg-nmint; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a7746' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") }
+
+  /* process flow diagram */
+  .flow { @apply flex flex-wrap items-center gap-y-2 rounded-2xl border border-[#ffe1c4] bg-brand-xlight p-4 md:p-5 }
+  .flow .n { @apply rounded-xl border-2 border-brand bg-white px-3.5 py-2.5 text-center text-[15px] font-semibold leading-tight }
+  .flow .n:first-child { @apply bg-brand text-ink }
+  .flow .n:last-child { @apply border-ink bg-ink text-white }
+  .flow .a { @apply relative mx-0.5 h-0.5 w-7 bg-brand }
+  .flow .a::after { content: ""; @apply absolute -top-[5px] -right-px border-[6px] border-r-0 border-transparent border-l-[8px] border-l-brand }
+  .flow.sm { @apply p-2.5 }
+  .flow.sm .n { @apply px-2 py-1.5 text-[13px] }
+  .flow.sm .a { @apply w-4 }
+  @media (max-width: 560px) {
+    .flow:not(.sm) { @apply flex-col items-stretch }
+    .flow:not(.sm) .a { @apply mx-auto h-5 w-0.5 }
+    .flow:not(.sm) .a::after { @apply top-auto -right-[5px] -bottom-0.5 border-[6px] border-b-0 border-transparent border-t-[8px] border-t-brand }
+  }
+
+  /* numbered steps */
+  .steps { @apply m-0 grid list-none gap-3 p-0; counter-reset: s }
+  .steps > li { counter-increment: s; @apply grid grid-cols-[32px_minmax(0,1fr)] gap-3 rounded-2xl border border-line bg-white p-3 sm:grid-cols-[40px_minmax(0,1fr)] sm:gap-3.5 sm:px-4 sm:py-3.5 }
+  .steps > li::before { content: counter(s); @apply grid size-8 place-items-center rounded-full bg-ink font-display text-sm font-bold text-white sm:size-10 sm:text-base }
+
+  /* tables that stack on phones */
+  .tbl { @apply w-full border-collapse overflow-hidden rounded-2xl border border-line bg-white text-[15px] }
+  .tbl th, .tbl td { @apply border-b border-line px-3.5 py-3 text-left align-top }
+  .tbl th { @apply bg-soft text-sm }
+  @media (max-width: 600px) {
+    .tbl.stack thead { display: none }
+    .tbl.stack tr { @apply grid py-2.5 }
+    .tbl.stack td { @apply block border-0 py-1 pl-[8em] }
+    .tbl.stack td::before { content: attr(data-l); @apply float-left -ml-[8em] w-[7.5em] font-medium text-mute }
+  }
+
+  /* FAQ */
+  details.faq summary { list-style: none }
+  details.faq summary::-webkit-details-marker { display: none }
+  details.faq summary::after { content: "+"; @apply text-2xl leading-none text-brand }
+  details.faq[open] summary::after { content: "–" }
+}

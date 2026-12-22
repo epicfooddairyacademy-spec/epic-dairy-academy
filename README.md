@@ -1,67 +1,70 @@
-# EPIC DAIRY ACADEMY – website
+# EPIC Dairy Academy – website (Next.js + Tailwind CSS)
 
-**By NDC – Nirvi Dairy Consultancy · LEARN | PROCESS | PRODUCE | GROW**
+**EPIC DAIRY ACADEMY – By NDC – Nirvi Dairy Consultancy**
+Learn the Science. Master the Process. Create Dairy Products.
 
-The site is in English only and has a white and orange design. It is a static website with no server, database or secret keys. Every enquiry goes to WhatsApp (+91 9328868261).
+This is the EPIC Dairy Academy website, built with **Next.js 16 (App Router, TypeScript)** and **Tailwind CSS 4**.
+`npm run build` makes a complete **static website** in `out/` (58 pages, plus a 404 page), so it runs on any host – Netlify, Hostinger or any other – with no Node.js server.
 
-## Quick start
+## Commands
 
-```bash
-node build.js        # builds the production site into dist/ (Node 18+, no npm install needed)
-node serve.js        # preview the build at http://localhost:8080 with the production security headers
+| Command | What it does |
+|---|---|
+| `npm install` | Install the packages (Node.js 20.9 or newer) |
+| `npm run dev` | Development server with live reload at http://localhost:3000 |
+| `npm run build` | Production build into `out/`, then writes security headers and redirects and checks every link, image and heading, and scans for secrets |
+| `npm run serve` | Preview `out/` at http://localhost:8080 with the production headers and redirects |
+| `npm run check` | TypeScript and ESLint |
+
+## Where things are
+
+```
+app/                         pages (one folder per address)
+  layout.tsx                 fonts, header, footer, site-wide SEO
+  page.tsx                   home page
+  [slug]/page.tsx            /product-…/, /course-…/, /article-…/ (built from the data files)
+  about/ products/ manufacturing/ courses/ learning/ contact/ partners/
+  nirvi-dairy-consultancy/   NDC page (NDC's own green, gold and serif branding)
+  credits/                   photo credits
+  sitemap.ts robots.ts       sitemap.xml and robots.txt
+  search-index.json/         search data, built at build time
+  globals.css                Tailwind theme: brand colours, fonts, shared styles
+  fonts/                     self-hosted fonts (SIL Open Font License – licenses/)
+components/                  Header (menu, search), Footer, ContactForm, filters, shared UI
+lib/data/                    ALL CONTENT – edit here
+  site.ts                    contact details, WhatsApp number, partners, NDC, photos, credits
+  products.ts                the 30 product lessons
+  learn.ts                   courses, articles, FAQs, learning areas
+  machines.ts                equipment names used in the product lessons
+lib/helpers.ts               WhatsApp messages, navigation, homepage lists
+lib/seo.ts                   page titles, descriptions, structured data
+public/images/               photos and logos (.jpg + .webp, with -sm half-size copies)
+security/headers.js          security headers (one place for Netlify and Apache)
+scripts/postbuild.mjs        writes _headers, _redirects, .htaccess, security.txt; checks the build
 ```
 
-To preview without building, open `index.html` directly. That version uses `#page` addresses instead of real page URLs.
+## Editing content
 
-- **Deployment:** see `DEPLOYMENT.md` (Netlify, Hostinger/Apache, domain, HTTPS).
-- **Security:** see `SECURITY-AUDIT.md`.
-- **SEO:** see `SEO-REPORT.md`.
+- **Contact details, WhatsApp, Instagram, address:** `lib/data/site.ts`. Every WhatsApp button and the floating button use `whatsapp` there.
+- **A product lesson:** `lib/data/products.ts`. Each product has its introduction, ingredients, steps, flow diagram, equipment, temperatures, tests, packaging, storage, mistakes, and small and commercial setup.
+- **Courses, articles, FAQs:** `lib/data/learn.ts`.
+- **Photos:** put the file in `public/images/products/<product-id>.jpg` (4:3, about 1000×750) with a `.webp` copy and `-sm` half-size copies, or point `productPhotos` in `site.ts` to another file. Add its credit to `photoCredits`.
+- **Colours and fonts:** the `@theme` block in `app/globals.css`.
 
-## Project structure
+After editing, run `npm run build` – it stops with an error if a link or image is broken.
 
-| Path | What it is |
-|---|---|
-| `index.html` | Page shell: header with logo, navigation, footer, search, floating WhatsApp button |
-| `css/style.css` | All styles (brand colours in `:root`) |
-| `js/config.js` | **Edit first:** contact details, partners, NDC website, WhatsApp greeting, which photo each page uses, photo credits |
-| `js/data-products.js` | 30 dairy product lessons (15 sections each) |
-| `js/data-machines.js` | Machine explanations shown inside product lessons and plant pages |
-| `js/data-plants.js` | 7 capacity plants and 7 product units |
-| `js/data-learn.js` | Courses, learning-centre articles, FAQs |
-| `js/app.js` | Page building, search, contact form → WhatsApp. Runs in the browser and in `build.js` |
-| `images/brand/` | The EPIC Dairy Academy logo (`logo-original.webp` exactly as supplied), header logo, icons, share image |
-| `images/partners/` | Mr. Sanjay Patel's original photograph, unchanged |
-| `images/products/`, `images/plants/`, `images/site/` | Photos; each has a half-size `-sm.jpg` copy for phones, and `.webp` copies of both |
-| `fonts/` | Inter and Outfit (EPIC), Fraunces and Plus Jakarta Sans (NDC page) – hosted on the site, SIL Open Font License |
-| `images/ndc/` | Official NDC logo (`ndc-logo-original.webp` as published on the NDC website, plus resized copies) |
-| `favicon.ico`, `apple-touch-icon.png`, `site.webmanifest` | Browser icons |
-| `build.js` | Production build: pre-renders 73 pages, sitemap, robots, 404, security headers; checks links and secrets |
-| `security/headers.js` | Security headers and caching – one source for Netlify `_headers` and Apache `.htaccess` |
-| `serve.js` | Local preview server with the production headers |
-| `tests/site-check.js` | Browser test of the whole site (needs `npm i -D playwright`) |
-| `netlify.toml` | Netlify build settings |
+## Rules kept in the content
 
-## Pages
+- English only.
+- Mr. Sanjay Patel's photograph (`public/images/partners/sanjay-patel.jpg`) is the original file, unchanged. Mr. Amit Bhagat and Mr. Rohit Sharma are shown by name only, with no photo.
+- No invented statistics, testimonials, certificates or partner details.
+- Every enquiry goes to WhatsApp +91 9328868261 with a pre-filled message.
+- Temperatures and times are marked as learning values, not a factory SOP.
 
-- **Main pages:** Home, About Academy, Our Partners, Dairy Products (30 lessons), Manufacturing Process, Dairy Plant Setup (14 plants), Courses (8), Learning Centre (10 articles and FAQ), Contact Us.
-- **Nirvi Dairy Consultancy (NDC):** a dedicated page at `/nirvi-dairy-consultancy/` in NDC's own brand colours and fonts (green, gold, Fraunces + Plus Jakarta Sans – taken from the official NDC website), plus an NDC section directly below Mr. Sanjay Patel's profile on the home and partners pages. The official NDC logo is in `images/ndc/`, unchanged. Old `/ndc/` links redirect.
-- **Photo credits:** lists every image and its source.
+## Addresses
 
-There is no separate machinery section. Machines are explained inside each product lesson and on the Manufacturing Process and Plant Setup pages.
+The addresses are the same as the previous version (`/product-paneer/`, `/manufacturing/`, `/nirvi-dairy-consultancy/` …).
+Old addresses redirect: `/ndc/` → NDC page; `/machinery/`, `/plant-setup/` and the old plant pages → Manufacturing or the matching product.
+Links from the first single-page version (`/#product-paneer`) are forwarded in the browser.
 
-## Editing
-
-1. **Text and contacts:** edit `js/config.js` and the `js/data-*.js` files, then run `node build.js`.
-2. **Adding or replacing a photo:**
-   - Put a JPG in `images/products/` (1000 × 750) or `images/site/` (1600 × 900).
-   - Also make a half-size `-sm.jpg` copy of it, and `.webp` copies of both.
-   - Point to it in `js/config.js`.
-   - Add a line to `photoCredits`.
-3. **Logo:** do not edit the logo files. To replace the logo, replace `images/brand/logo-original.webp` and regenerate `logo-header.png` and the icons.
-
-## Content rules followed
-
-- Process temperatures and times are labelled **illustrative teaching values, not validated commercial SOPs**.
-- There are no invented testimonials, statistics, accreditations, client names or partner biographies.
-- Plant investment figures are shared on enquiry and are always indicative, subject to quotation.
-- The dairy product, plant and processing images are **AI-generated illustrations supplied by the academy**, and are labelled that way on the Photo credits page. Mr. Sanjay Patel's photo is his original, unchanged.
+See `DEPLOYMENT.md` to go live and `SECURITY-AUDIT.md` for the security review.

@@ -1,13 +1,31 @@
 {
   "name": "epic-dairy-academy",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "EPIC Dairy Academy – dairy education website by NDC – Nirvi Dairy Consultancy",
-  "license": "UNLICENSED",
-  "engines": { "node": ">=18" },
   "scripts": {
-    "build": "node build.js",
-    "serve": "node serve.js",
-    "test": "node tests/site-check.js"
+    "dev": "next dev",
+    "build": "next build && node scripts/postbuild.mjs",
+    "serve": "node scripts/serve.mjs",
+    "lint": "eslint",
+    "check": "tsc --noEmit && eslint"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.3",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  },
+  "description": "EPIC Dairy Academy – dairy education website (Next.js + Tailwind CSS) by NDC – Nirvi Dairy Consultancy",
+  "engines": {
+    "node": ">=20.9"
   }
 }
