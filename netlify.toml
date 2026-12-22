@@ -1,0 +1,12 @@
+# EPIC Dairy Academy (Next.js static export) – Netlify configuration
+# `npm run build` = next build (writes out/) + scripts/postbuild.mjs, which writes
+# out/_headers (security headers, caching) and out/_redirects (moved addresses).
+# Netlify serves out/404.html for unknown addresses.
+[build]
+  command = "npm run build"
+  publish = "out"
+
+[build.environment]
+  NODE_VERSION = "22"
+  NEXT_TELEMETRY_DISABLED = "1"
+  # SITE_URL is optional on Netlify: Netlify's URL (the primary domain) is used automatically.
