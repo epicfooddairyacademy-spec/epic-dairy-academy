@@ -1,0 +1,10 @@
+# EPIC Dairy Academy – Netlify configuration
+# Security headers and caching are written to dist/_headers by build.js
+# (source: security/headers.js). Netlify serves dist/404.html for unknown URLs.
+[build]
+  command = "node build.js"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+  # SITE_URL is optional on Netlify: build.js falls back to Netlify's URL (the primary domain).
